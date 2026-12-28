@@ -1,0 +1,4 @@
+* text=auto
+
+# markdown
+*.md text diff=markdown eol=lf
