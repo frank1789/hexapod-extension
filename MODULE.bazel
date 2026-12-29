@@ -1,0 +1,17 @@
+module(
+    name = "exhapod-extension",
+    version = "0.1.0",
+)
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "godot_cpp",
+    build_file = "//third_party:godot_cpp.BUILD",
+    integrity = "sha256-ya3T97xps/iTBxowF5VT5Zs/FQxcWJqSWDDuNsLaojk=",
+    strip_prefix = "godot-cpp-10.0.1-stable",
+    urls = ["https://github.com/godotengine/godot-cpp/archive/refs/tags/10.0.1-stable.tar.gz"],
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "platforms", version = "1.1.0")
