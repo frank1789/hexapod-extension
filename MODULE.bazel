@@ -15,3 +15,5 @@ http_archive(
 
 bazel_dep(name = "rules_cc", version = "0.2.31")
 bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "protobuf", version = "36.2")
+bazel_dep(name = "cppzmq", version = "4.10.0.bcr.3")

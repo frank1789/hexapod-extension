@@ -2,13 +2,16 @@ load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
 
 cc_library(
     name = "extension_hexpod_lib",
-    srcs =["register_types.cc",],
-    hdrs = ["register_types.h",],
+    srcs = ["register_types.cc"],
+    hdrs = ["register_types.h"],
     copts = select({
         "@platforms//os:windows": ["/std:c++17"],
-        "//conditions:default": ["-std=c++17", "-fPIC"]
+        "//conditions:default": [
+            "-std=c++17",
+            "-fPIC",
+        ],
     }),
-    deps =["@godot_cpp//:godot"],
+    deps = ["@godot_cpp//:godot"],
 )
 
 cc_binary(
@@ -16,6 +19,6 @@ cc_binary(
     linkshared = True,
     linkstatic = True,
     deps = [
-        ":extension_hexpod_lib"
+        ":extension_hexpod_lib",
     ],
 )
