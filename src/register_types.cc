@@ -12,6 +12,9 @@
 #include <godot_cpp/godot.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
+#include "hexapod_extension_node_receiver.h"
+#include "hexapod_extension_node_sender.h"
+
 namespace godot {
 
 void gdextension_initialize(ModuleInitializationLevel p_level) {
@@ -19,8 +22,8 @@ void gdextension_initialize(ModuleInitializationLevel p_level) {
     return;
   }
 
-  // GDREGISTER_CLASS();
-  //  GDREGISTER_CLASS();
+  GDREGISTER_CLASS(NodeSender);
+  GDREGISTER_CLASS(NodeReceiver);
 }
 
 void gdextension_terminate(ModuleInitializationLevel p_level) {
@@ -29,18 +32,21 @@ void gdextension_terminate(ModuleInitializationLevel p_level) {
   }
 }
 
-extern "C"
-{
-	GDExtensionBool GDE_EXPORT gdextension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization)
-	{
-		godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
+extern "C" {
+GDExtensionBool GDE_EXPORT
+gdextension_init(GDExtensionInterfaceGetProcAddress p_get_proc_address,
+                 GDExtensionClassLibraryPtr p_library,
+                 GDExtensionInitialization *r_initialization) {
+  godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library,
+                                                 r_initialization);
 
-		init_obj.register_initializer(gdextension_initialize);
-		init_obj.register_terminator(gdextension_terminate);
-		init_obj.set_minimum_library_initialization_level(MODULE_INITIALIZATION_LEVEL_SCENE);
+  init_obj.register_initializer(gdextension_initialize);
+  init_obj.register_terminator(gdextension_terminate);
+  init_obj.set_minimum_library_initialization_level(
+      MODULE_INITIALIZATION_LEVEL_SCENE);
 
-		return init_obj.init();
-	}
+  return init_obj.init();
+}
 }
 
-}  // namespace godot
+} // namespace godot
