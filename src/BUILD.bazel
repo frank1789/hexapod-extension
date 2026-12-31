@@ -8,6 +8,7 @@ cc_library(
         "register_types.cc",
     ],
     hdrs = [
+        "hexapod_extension_enum_types.h",
         "hexapod_extension_node_receiver.h",
         "hexapod_extension_node_sender.h",
         "register_types.h",
